@@ -30,10 +30,44 @@ defmodule MissingSig.MixProject do
   defp docs do
     [
       main: "readme",
-      extras: ["README.md", "LICENSE.md"],
+      extras: documentation_extras(),
+      groups_for_extras: [
+        Overview: ["README.md", "LICENSE.md"],
+        "Design Decisions": ~r"^docs/decision/",
+        Research: ~r"^docs/research/",
+        Issues: ~r"^docs/issues/"
+      ],
       formatters: ["html"],
       before_closing_head_tag: %{html: katex_html()}
     ]
+  end
+
+  defp documentation_extras do
+    # Register research notes here in creation order when they are added.
+    research_order = []
+
+    paths =
+      [
+        Path.wildcard("docs/decision/[0-9]*.md"),
+        research_order,
+        "docs/issues/issue-recording-policy.md",
+        Path.wildcard("docs/issues/[0-9]*.md"),
+        Path.wildcard("docs/**/*.md")
+      ]
+      |> List.flatten()
+      |> Enum.filter(&File.regular?/1)
+      |> Enum.uniq()
+
+    ["README.md", "LICENSE.md" | Enum.map(paths, &documentation_extra/1)]
+  end
+
+  defp documentation_extra(path) do
+    with [_, number] <- Regex.run(~r/^(\d+)-.+\.md$/, Path.basename(path)),
+         [_, title] <- Regex.run(~r/^#\s+(.+)$/m, File.read!(path)) do
+      {path, title: "#{number}. #{String.trim(title)}"}
+    else
+      _ -> path
+    end
   end
 
   # Use ExDoc's documented KaTeX integration.
