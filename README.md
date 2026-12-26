@@ -1,20 +1,20 @@
 # MissingSig
 
-**TODO: Add description**
+MissingSig is an Elixir project under development for inferring candidate
+input and output types of undefined functions from their use in caller code.
 
-## Installation
+The planned analysis gathers constraints from arguments, pattern matches, and
+subsequent uses of returned values, without requiring implementations or mocks
+for the undefined functions. Type candidates are intended to reflect the
+requirements imposed by the analyzed code, with assumptions and undetermined
+information made explicit.
 
-If [available in Hex](https://hex.pm/docs/publish), the package can be installed
-by adding `missing_sig` to your list of dependencies in `mix.exs`:
+The project is currently refining its specification. Type inference is not
+implemented yet.
 
-```elixir
-def deps do
-  [
-    {:missing_sig, "~> 0.1.0"}
-  ]
-end
-```
+## License
 
-Documentation can be generated with [ExDoc](https://github.com/elixir-lang/ex_doc)
-and published on [HexDocs](https://hexdocs.pm). Once published, the docs can
-be found at <https://missing-sig.hexdocs.pm>.
+Copyright 2027 University of Kitakyushu
+
+Licensed under the Apache License, Version 2.0.
+See [LICENSE](LICENSE.md).
