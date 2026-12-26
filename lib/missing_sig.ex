@@ -26,4 +26,34 @@ defmodule MissingSig do
   The project is currently refining its specification. Type inference is not
   implemented yet.
   """
+
+  @doc """
+  Returns a fixed success report for the discovery and selection prototype.
+
+  This is a development stub. It does not parse or analyze the supplied source
+  or validate the options. Passing tests against this report does not establish
+  that type inference works.
+  """
+  @spec infer(String.t(), keyword()) :: {:ok, map()}
+  def infer(_source, _options) do
+    {:ok,
+     %{
+       scope: :normal_completion_requirements,
+       specs: %{
+         {EndOfLifeDate, :list_product_ids, 0} =>
+           "@spec list_product_ids() :: {:ok, Enumerable.t()}",
+         {EndOfLifeDate, :fetch_and_parse, 1} =>
+           "@spec fetch_and_parse(binary()) :: {:ok, term()}"
+       },
+       conditions: %{
+         {EndOfLifeDate, :list_product_ids, 0} => [~s("elixir" in product_ids)]
+       },
+       assumptions: %{
+         {EndOfLifeDate, :fetch_and_parse, 1} => %{
+           observed_arguments: ["elixir"],
+           generalized_parameter_types: ["binary()"]
+         }
+       }
+     }}
+  end
 end
