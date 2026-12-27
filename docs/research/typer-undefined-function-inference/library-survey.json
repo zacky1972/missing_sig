@@ -1,0 +1,1088 @@
+{
+  "date": "2026-12-28",
+  "method": "Official Hex package API plus scoped GitHub source and web searches; not exhaustive. Latest stable package metadata and repository HEAD commits are separate observations.",
+  "hex_searches": {
+    "typer": [
+      {
+        "name": "rebar3_typer",
+        "version": "0.1.1",
+        "description": "A rebar3 plugin wrapper around TypEr",
+        "links": {
+          "github": "https://github.com/AdRoll/rebar3_typer"
+        }
+      },
+      {
+        "name": "typeracer",
+        "version": "0.1.2",
+        "description": "Typeracer.com statistics api wrapper",
+        "links": {
+          "GitHub": "https://github.com/tsubery/typeracer"
+        }
+      },
+      {
+        "name": "typerefl",
+        "version": "0.1.1",
+        "description": "Runtime type-checker for Erlang",
+        "links": {
+          "Github": "https://github.com/k32/typerefl"
+        }
+      },
+      {
+        "name": "typeri",
+        "version": "0.1.1",
+        "description": "TypeScript type generator for Peri schemas",
+        "links": {
+          "GitHub": "https://github.com/vhgn/typeri"
+        }
+      }
+    ],
+    "dialyzer": [
+      {
+        "name": "al_check",
+        "version": "0.1.28",
+        "description": "A parallel code quality checker for Elixir projects. Runs format, compile,\ncredo, dialyzer, and tests concurrently with smart test partitioning.",
+        "links": {
+          "GitHub": "https://github.com/LKlemens/al_check"
+        }
+      },
+      {
+        "name": "assay",
+        "version": "0.7.0",
+        "description": "A tool for running Dialyzer in incremental mode on Elixir projects, with human and machine readable output formats.",
+        "links": {
+          "GitHub": "https://github.com/Ch4s3/assay"
+        }
+      },
+      {
+        "name": "dialyxir",
+        "version": "1.4.9",
+        "description": "Mix tasks to simplify use of Dialyzer in Elixir projects.",
+        "links": {
+          "Changelog": "https://hexdocs.pm/dialyxir/changelog.html",
+          "GitHub": "https://github.com/jeremyjh/dialyxir"
+        }
+      },
+      {
+        "name": "dialyze",
+        "version": "0.2.1",
+        "description": "Dialyzer Mix task",
+        "links": {
+          "Github": "https://github.com/fishcakez/dialyze"
+        }
+      },
+      {
+        "name": "dialyzer_json",
+        "version": "0.2.1",
+        "description": "AI-friendly JSON output for Dialyzer warnings. Structured output for Claude Code and similar AI editors.",
+        "links": {
+          "GitHub": "https://github.com/ZenHive/dialyzer_json"
+        }
+      },
+      {
+        "name": "dialyzex",
+        "version": "1.3.0",
+        "description": "A dialyzer task for Mix with sensible defaults",
+        "links": {
+          "Github": "https://github.com/Comcast/dialyzex"
+        }
+      },
+      {
+        "name": "ex_quality",
+        "version": "0.16.0",
+        "description": "Elixir code quality checker. Runs format, compile, Credo, Dialyzer, coverage, Sobelow and mix_audit in parallel from one mix task. Findings with file:line, a JSON report, scoped runs. Umbrella-aware.",
+        "links": {
+          "GitHub": "https://github.com/riddler/ex_quality"
+        }
+      },
+      {
+        "name": "git_hoox",
+        "version": "0.5.0",
+        "description": "Git hooks in pure Elixir. Configurable file globs, per-hook options, built-in support for mix format, Credo, ExUnit, Dialyzer, and a generic mix-task hook.",
+        "links": {
+          "Changelog": "https://github.com/sgerrand/git_hoox/blob/main/CHANGELOG.md",
+          "GitHub": "https://github.com/sgerrand/git_hoox"
+        }
+      },
+      {
+        "name": "rebar3_dialyzer_html",
+        "version": "0.3.0",
+        "description": "Generate an HTML report from dialyzer output",
+        "links": {
+          "Github": "https://github.com/srijan/rebar3_dialyzer_html"
+        }
+      },
+      {
+        "name": "zep",
+        "version": "1.0.0",
+        "description": "A complete, production-grade Elixir client for the Zep AI memory API (Threads, Users, Graph, Context, Batch, Project, Task) with typed structs, retries, telemetry, and strict dialyzer/credo compliance.",
+        "links": {
+          "GitHub": "https://github.com/voidspace/zep"
+        }
+      }
+    ],
+    "type inference": [
+      {
+        "name": "absinthe_helpers",
+        "version": "0.4.1",
+        "description": "Adds support for schema constraints, type coercions, and other custom transformations.",
+        "links": {
+          "GitHub": "https://github.com/surgeventures/absinthe_helpers"
+        }
+      },
+      {
+        "name": "absinthe_json_scalar",
+        "version": "0.1.0",
+        "description": "This library provides an easily pluggable JSON scalar type for use with\n[Absinthe](https://github.com/absinthe-graphql/absinthe), a GraphQL implementation for Elixir.\nThis package wraps the JSON scalar recipe from Absinthe docs.",
+        "links": {
+          "Github": "https://github.com/moroz/absinthe_json_scalar"
+        }
+      },
+      {
+        "name": "absinthe_one_of",
+        "version": "1.1.0",
+        "description": "Support an Input Union Type System Directive in Absinthe.",
+        "links": {
+          "Docs": "https://hexdocs.pm/absinthe_one_of",
+          "GitHub": "https://github.com/rudebono/absinthe_one_of"
+        }
+      },
+      {
+        "name": "absinthe_sorting_codec",
+        "version": "1.0.1",
+        "description": "Codec for generating Absinthe JSON schemas in a deterministic format with alphabetically ordered type definitions",
+        "links": {
+          "GitHub": "https://github.com/hadfieldn/absinthe_sorting_codec"
+        }
+      },
+      {
+        "name": "active_memory",
+        "version": "0.10.1",
+        "description": "The typed, attribute-queryable in-memory store for ETS and Mnesia. Redeem one-time tokens exactly once, serve reference data by any field, and run permission checks without a database round trip. Ecto changesets, record expiry (TTL) and crash resilience built in.",
+        "links": {
+          "Github": "https://github.com/SullysMustyRuby/active_memory"
+        }
+      },
+      {
+        "name": "ada_sdk",
+        "version": "0.0.1",
+        "description": "Strictly typed Ada gRPC SDK for Elixir",
+        "links": {
+          "Source": "https://github.com/eleven-am/ada-sdk"
+        }
+      },
+      {
+        "name": "adyen_client",
+        "version": "1.0.0",
+        "description": "Production-grade Elixir client for the Adyen Payments Platform.\nCovers all 200+ API endpoints, every webhook event type, and includes\nautomatic retry, circuit breaker, rate limiting, and Plug webhook integration.",
+        "links": {
+          "Adyen API Explorer": "https://docs.adyen.com/api-explorer/",
+          "Adyen Developer Docs": "https://docs.adyen.com/",
+          "GitHub": "https://github.com/iamkanishka/adyen_client"
+        }
+      },
+      {
+        "name": "agent_client_protocol",
+        "version": "0.1.0",
+        "description": "Elixir implementation of the Agent Client Protocol (ACP) for communication\nbetween code editors and AI coding agents. Includes schema types, JSON-RPC\nprimitives, behaviours, and connection management.",
+        "links": {
+          "GitHub": "https://github.com/f1729/agent-client-protocol-elixir"
+        }
+      },
+      {
+        "name": "aion_client",
+        "version": "0.2.0",
+        "description": "Typed caller-side SDK for Aion workflow servers.",
+        "links": {
+          "Repository": "https://github.com/tomWhiting/aion"
+        }
+      },
+      {
+        "name": "aion_flow",
+        "version": "0.7.0",
+        "description": "Typed durable workflow authoring SDK for Aion.",
+        "links": {
+          "Repository": "https://github.com/tomWhiting/aion"
+        }
+      },
+      {
+        "name": "algae",
+        "version": "1.3.1",
+        "description": "Bootstrapped algebraic data types for Elixir",
+        "links": {
+          "GitHub": "https://github.com/witchcrafters/algae"
+        }
+      },
+      {
+        "name": "allm_pipeline",
+        "version": "0.2.1",
+        "description": "A step-based LLM pipeline framework: typed steps with persistent step logs, artifact lineage, run lifecycle ownership, and a declarative pipeline DSL.",
+        "links": {
+          "GitHub": "https://github.com/cykod/ALLM.Pipeline"
+        }
+      },
+      {
+        "name": "altar",
+        "version": "0.2.0",
+        "description": "Altar provides a robust, type-safe foundation for building AI agent tools in Elixir. It offers a clean contract to define and execute tools locally, with a clear promotion path to future distributed systems.",
+        "links": {
+          "Documentation": "https://hexdocs.pm/altar",
+          "GitHub": "https://github.com/nshkrdotcom/ALTAR"
+        }
+      },
+      {
+        "name": "anthropic_community",
+        "version": "0.6.0",
+        "description": "Elixir client for the Anthropic Messages API — typed content blocks, native tool use, streaming, retries.",
+        "links": {
+          "Changelog": "https://github.com/tubedude/anthropic-community/blob/main/CHANGELOG.md",
+          "GitHub": "https://github.com/tubedude/anthropic-community"
+        }
+      },
+      {
+        "name": "anthropic_gleam",
+        "version": "0.1.1",
+        "description": "A well-typed, idiomatic Gleam client for Anthropic's Claude API with streaming support and tool use",
+        "links": {
+          "Repository": "https://github.com/justin4957/anthropic-gleam"
+        }
+      },
+      {
+        "name": "antigravity_cli_sdk",
+        "version": "0.7.0",
+        "description": "Elixir SDK for the Google Antigravity CLI with typed streams, governed launch, and ASM integration.",
+        "links": {
+          "Changelog": "https://github.com/nshkrdotcom/antigravity_cli_sdk/blob/main/CHANGELOG.md",
+          "GitHub": "https://github.com/nshkrdotcom/antigravity_cli_sdk",
+          "Hex": "https://hex.pm/packages/antigravity_cli_sdk",
+          "HexDocs": "https://hexdocs.pm/antigravity_cli_sdk",
+          "License": "https://github.com/nshkrdotcom/antigravity_cli_sdk/blob/main/LICENSE"
+        }
+      },
+      {
+        "name": "any",
+        "version": "0.3.2",
+        "description": "Convert any type into an atom, binary, boolean, float, integer or list",
+        "links": {
+          "GitHub": "https://github.com/shortishly/any"
+        }
+      },
+      {
+        "name": "apollo",
+        "version": "0.1.1",
+        "description": "a simple type safe validator",
+        "links": {
+          "Repository": "https://github.com/endercheif/apollo"
+        }
+      },
+      {
+        "name": "apple_intents",
+        "version": "0.1.2",
+        "description": "Server-side App Intents fulfillment — JWS verification, typed handlers, orchestration",
+        "links": {
+          "GitHub": "https://github.com/dl-alexandre/apple_intents"
+        }
+      },
+      {
+        "name": "arcanum",
+        "version": "0.1.10",
+        "description": "Provider-agnostic AI inference library for Elixir. Adapters for OpenAI-compatible APIs (DeepSeek, Z.AI/Zhipu, OpenRouter, Ollama).",
+        "links": {
+          "GitHub": "https://github.com/kakilangit/arcanum"
+        }
+      },
+      {
+        "name": "arpeggiate",
+        "version": "1.2.0",
+        "description": "Write step operations with input validation, type casting, and error handling.",
+        "links": {
+          "GitHub": "https://github.com/onyxrev/arpeggiate"
+        }
+      },
+      {
+        "name": "ash_affidavit",
+        "version": "26.10.1",
+        "description": "Affidavit WASM receipt and process-mining engine for Elixir and Ash: pinned, admitted, typed refusals; grants no authority",
+        "links": {
+          "Changelog": "https://github.com/seanchatmangpt/ash_affidavit/blob/main/CHANGELOG.md",
+          "Documentation": "https://hexdocs.pm/ash_affidavit",
+          "GitHub": "https://github.com/seanchatmangpt/ash_affidavit",
+          "REUSE Compliance": "https://api.reuse.software/info/github.com/seanchatmangpt/ash_affidavit"
+        }
+      },
+      {
+        "name": "ash_baml",
+        "version": "0.2.0",
+        "description": "Ash integration for BAML (Boundary ML) functions, enabling type-safe LLM interactions",
+        "links": {
+          "Ash Framework": "https://hexdocs.pm/ash",
+          "BAML Documentation": "https://docs.boundaryml.com",
+          "GitHub": "https://github.com/bradleygolden/ash_baml"
+        }
+      },
+      {
+        "name": "ash_dispatch",
+        "version": "0.10.2",
+        "description": "Event-driven notification system for Ash Framework with multiple transport types",
+        "links": {
+          "GitHub": "https://github.com/Vulcora/ash_dispatch"
+        }
+      },
+      {
+        "name": "ash_form_builder",
+        "version": "0.4.0",
+        "description": "AshFormBuilder = AshPhoenix.Form + Auto UI + Smart Components + Themes.\n\nDeclarative form engine for Ash Framework with zero-config field inference,\nsearchable/creatable combobox, nested forms, and pluggable theme system.",
+        "links": {
+          "Ash Framework": "https://hexdocs.pm/ash",
+          "GitHub": "https://github.com/nagieeb0/ash_form_builder",
+          "Hex": "https://hex.pm/packages/ash_form_builder",
+          "Phoenix LiveView": "https://hexdocs.pm/phoenix_live_view"
+        }
+      },
+      {
+        "name": "ash_gleam",
+        "version": "0.4.0",
+        "description": "Generate type-safe Gleam clients directly from your Ash resources and actions, ensuring end-to-end type safety between Gleam and Elixir.",
+        "links": {
+          "GitHub": "https://github.com/NduatiK/ash_gleam"
+        }
+      },
+      {
+        "name": "ash_introspection",
+        "version": "0.7.0",
+        "description": "Shared core library for Ash interoperability with multiple languages.\nProvides type introspection, discovery, and RPC pipeline utilities.",
+        "links": {
+          "Discord": "https://discord.gg/HTHRaaVPUc",
+          "GitHub": "https://github.com/udin-io/ash_introspection",
+          "Website": "https://ash-hq.org"
+        }
+      },
+      {
+        "name": "ash_kotlin_multiplatform",
+        "version": "0.2.0",
+        "description": "Generate type-safe Kotlin Multiplatform clients directly from your Ash resources and actions,\nensuring end-to-end type safety between your backend and frontend.\n\n**Alpha Software** - This library is under active development. The API may change between versions.",
+        "links": {
+          "Discord": "https://discord.gg/HTHRaaVPUc",
+          "GitHub": "https://github.com/udin-io/ash_kotlin_multiplatform",
+          "Website": "https://ash-hq.org"
+        }
+      },
+      {
+        "name": "ash_money",
+        "version": "0.2.8",
+        "description": "The extension for working with money types in Ash.",
+        "links": {
+          "Changelog": "https://github.com/ash-project/ash_money/blob/main/CHANGELOG.md",
+          "Discord": "https://discord.gg/HTHRaaVPUc",
+          "Forum": "https://elixirforum.com/c/elixir-framework-forums/ash-framework-forum",
+          "GitHub": "https://github.com/ash-project/ash_money",
+          "REUSE Compliance": "https://api.reuse.software/info/github.com/ash-project/ash_money",
+          "Website": "https://ash-hq.org"
+        }
+      },
+      {
+        "name": "ash_rpc",
+        "version": "0.3.0",
+        "description": "Client-agnostic RPC runtime for Ash: runs wire requests as Ash actions and returns client-formatted responses, for extensions that expose Ash to typed clients.",
+        "links": {
+          "Changelog": "https://github.com/ash-project/ash_rpc/blob/main/CHANGELOG.md",
+          "Discord": "https://discord.gg/HTHRaaVPUc",
+          "Forum": "https://elixirforum.com/c/elixir-framework-forums/ash-framework-forum",
+          "GitHub": "https://github.com/ash-project/ash_rpc",
+          "Website": "https://ash-hq.org"
+        }
+      },
+      {
+        "name": "ash_sqids",
+        "version": "0.2.0",
+        "description": "Sqids type for Ash framework",
+        "links": {
+          "Github": "https://github.com/vonagam/ash_sqids"
+        }
+      },
+      {
+        "name": "ash_sum_type",
+        "version": "1.0.4",
+        "description": "A DSL for defining custom Ash types that behave like algebraic sum types.",
+        "links": {
+          "GitHub": "https://github.com/NduatiK/ash_sum_type"
+        }
+      },
+      {
+        "name": "ash_typescript",
+        "version": "0.20.1",
+        "description": "Generate type-safe TypeScript clients directly from your Ash resources and actions, ensuring end-to-end type safety between your backend and frontend.",
+        "links": {
+          "Changelog": "https://github.com/ash-project/ash_typescript/blob/main/CHANGELOG.md",
+          "Discord": "https://discord.gg/HTHRaaVPUc",
+          "Forum": "https://elixirforum.com/c/elixir-framework-forums/ash-framework-forum",
+          "GitHub": "https://github.com/ash-project/ash_typescript",
+          "REUSE Compliance": "https://api.reuse.software/info/github.com/ash-project/ash_typescript",
+          "Website": "https://ash-hq.org"
+        }
+      },
+      {
+        "name": "ash_ulid",
+        "version": "1.0.1",
+        "description": "ULID type for Ash framework",
+        "links": {
+          "Github": "https://github.com/vonagam/ash_ulid"
+        }
+      },
+      {
+        "name": "ash_versioned",
+        "version": "0.3.2",
+        "description": "Versioned resources for Ash. Implements SCD type 2 versioned-with-latest resources.",
+        "links": {
+          "Changelog": "https://github.com/sfoxhq/ash_versioned/blob/main/CHANGELOG.md",
+          "GitHub": "https://github.com/sfoxhq/ash_versioned",
+          "Issues": "https://github.com/sfoxhq/ash_versioned/issues"
+        }
+      },
+      {
+        "name": "ash_zoi",
+        "version": "0.6.1",
+        "description": "Bridge Ash types and resources to Zoi validation schemas",
+        "links": {
+          "Changelog": "https://hexdocs.pm/ash_zoi/changelog.html",
+          "GitHub": "https://github.com/Munksgaard/ash_zoi"
+        }
+      },
+      {
+        "name": "aspire",
+        "version": "0.1.0",
+        "description": "Each function performs type conversion if it is 100% safe. Else it returns first argument as is.",
+        "links": {
+          "Author's home page": "https://timcf.github.io/",
+          "GitHub": "https://github.com/timCF/aspire"
+        }
+      },
+      {
+        "name": "astro_equations",
+        "version": "0.2.1",
+        "description": "A comprehensive Elixir library of scientific and astronomical equations spanning\nastrophysics, physics, mathematics, and statistics. 696+ functions covering 23 modules —\nall in SI units with full @spec, @type, @doc, and input guard coverage.",
+        "links": {
+          "Changelog": "https://github.com/iamkanishka/astroeqex/blob/master/CHANGELOG.md",
+          "GitHub": "https://github.com/iamkanishka/astroeqex"
+        }
+      },
+      {
+        "name": "atomvm_gleam",
+        "version": null,
+        "description": "Typed Gleam wrappers for AtomVM 0.7 peripherals, networking, crypto, AtomGL, and emscripten/WASM",
+        "links": {
+          "HexDocs": "https://hexdocs.pm/atomvm_gleam/",
+          "Repository": "https://github.com/nathanjohnson320/atomvm_gleam"
+        }
+      },
+      {
+        "name": "atproto_codegen",
+        "version": "0.8.2",
+        "description": "Generate Gleam types, JSON codecs, and a typed XRPC client from atproto lexicon files.",
+        "links": {
+          "Changelog": "https://tangled.org/@mokkenstorm.dev/gleam-atproto/blob/main/packages/codegen/CHANGELOG.md",
+          "Lexicon spec": "https://atproto.com/specs/lexicon",
+          "Repository": "https://tangled.org/@mokkenstorm.dev/gleam-atproto"
+        }
+      },
+      {
+        "name": "aws_credentials_gleam",
+        "version": "0.0.2",
+        "description": "Type-safe AWS credentials management for Gleam",
+        "links": {
+          "Repository": "https://github.com/SundayPowerEndre/aws_credentials_gleam"
+        }
+      },
+      {
+        "name": "aws_gleam_api_gateway",
+        "version": "0.1.0",
+        "description": "Typed Gleam client for AWS api gateway service. Auto-generated from the upstream Smithy model. Depends on aws_runtime for SigV4 signing, the credentials chain, endpoint resolution, retry, and the protocol codecs.",
+        "links": {
+          "Repository": "https://github.com/Ulberg/aws-gleam",
+          "Source": "https://github.com/Ulberg/aws-gleam/tree/main/services/api_gateway"
+        }
+      },
+      {
+        "name": "aws_gleam_dynamodb",
+        "version": "1.5.1",
+        "description": "Typed Gleam client for Amazon DynamoDB. Auto-generated from the upstream Smithy model. Depends on aws_gleam_runtime.",
+        "links": {
+          "Repository": "https://github.com/Ulberg/aws-gleam",
+          "Source": "https://github.com/Ulberg/aws-gleam/tree/main/services/dynamodb"
+        }
+      },
+      {
+        "name": "aws_gleam_rds",
+        "version": "1.5.1",
+        "description": "Typed Gleam client for Amazon RDS. Auto-generated from the upstream Smithy model. Depends on aws_gleam_runtime.",
+        "links": {
+          "Repository": "https://github.com/Ulberg/aws-gleam",
+          "Source": "https://github.com/Ulberg/aws-gleam/tree/main/services/rds"
+        }
+      },
+      {
+        "name": "aws_gleam_s3",
+        "version": "1.5.1",
+        "description": "Typed Gleam client for Amazon S3. Generated from the upstream Smithy model with S3 helpers under aws/s3/. Depends on aws_gleam_runtime.",
+        "links": {
+          "Repository": "https://github.com/Ulberg/aws-gleam",
+          "Source": "https://github.com/Ulberg/aws-gleam/tree/main/services/s3"
+        }
+      },
+      {
+        "name": "aws_gleam_sesv2",
+        "version": "1.5.1",
+        "description": "Typed Gleam client for Amazon SES v2. Auto-generated from the upstream Smithy model. Depends on aws_gleam_runtime.",
+        "links": {
+          "Repository": "https://github.com/Ulberg/aws-gleam",
+          "Source": "https://github.com/Ulberg/aws-gleam/tree/main/services/sesv2"
+        }
+      },
+      {
+        "name": "aws_gleam_sqs",
+        "version": "1.5.1",
+        "description": "Typed Gleam client for Amazon SQS. Auto-generated from the upstream Smithy model. Depends on aws_gleam_runtime.",
+        "links": {
+          "Repository": "https://github.com/Ulberg/aws-gleam",
+          "Source": "https://github.com/Ulberg/aws-gleam/tree/main/services/sqs"
+        }
+      },
+      {
+        "name": "axon_interp",
+        "version": "0.1.0",
+        "description": "Axon thin wrapper for inference.",
+        "links": {
+          "GitHub": "https://github.com/shoz-f/axon_interp.git"
+        }
+      },
+      {
+        "name": "backfill_connector_sdk",
+        "version": "0.1.0",
+        "description": "Contract and data types for native Backfill connectors",
+        "links": {
+          "Source": "https://github.com/backfill-io/backfill/tree/main/packages/connector-sdk"
+        }
+      },
+      {
+        "name": "bank_card_info",
+        "version": "1.0.0",
+        "description": "Get brand, card type and country by first digits of a bank card.",
+        "links": {
+          "Docs": "http://hexdocs.pm/bank_card_info",
+          "GitHub": "https://github.com/vredniy/elixir-bank-card-info"
+        }
+      },
+      {
+        "name": "base62_uuid_field",
+        "version": "2.0.0",
+        "description": "An Ecto type for Base62-encoded UUIDs",
+        "links": {
+          "GitHub": "https://github.com/jclem/base62_uuid_field"
+        }
+      },
+      {
+        "name": "based",
+        "version": "4.0.1",
+        "description": "Database-agnostic types and a composable SQL query builder for Gleam",
+        "links": {
+          "Repository": "https://github.com/stndrs/based"
+        }
+      },
+      {
+        "name": "binder",
+        "version": "0.1.0",
+        "description": "Either and Maybe monadic interface around the standard return types",
+        "links": {
+          "github": "https://github.com/shterrett/binder"
+        }
+      },
+      {
+        "name": "bio_ex_io",
+        "version": "0.1.1",
+        "description": "Input/Output for common bioinformatics file types",
+        "links": {
+          "GitHub": "https://github.com/bio-ex/bio_ex_io"
+        }
+      },
+      {
+        "name": "bio_ex_sequence",
+        "version": "0.1.1",
+        "description": "Sequence types, protocols, and reference implementations",
+        "links": {
+          "GitHub": "https://github.com/bio-ex/bio_ex_sequence"
+        }
+      },
+      {
+        "name": "bloccs",
+        "version": "0.13.0",
+        "description": "Typed, supervised dataflow on the BEAM: describe a graph of processing stages as TOML and compile it to a Broadway supervision tree, with schema-checked edges and capability-scoped effects.",
+        "links": {
+          "GitHub": "https://github.com/Bloccs/bloccs",
+          "Website": "https://bloccs.io"
+        }
+      },
+      {
+        "name": "box_turtle",
+        "version": "0.1.0",
+        "description": "A toolkit of Elixir building blocks: a convention-driven Ecto query/change layer, typed runtime configuration from environment variables, pipe-friendly debugging and small utilities.",
+        "links": {
+          "GitHub": "https://github.com/twajjo/box_turtle"
+        }
+      },
+      {
+        "name": "brazier",
+        "version": "0.4.0",
+        "description": "A full-stack Gleam web framework combining LiveView-style server rendering with type-safe routing and VDOM diffing on the BEAM.",
+        "links": {
+          "Repository": "https://github.com/uncle-samm/brazier"
+        }
+      },
+      {
+        "name": "bthome",
+        "version": "0.1.0",
+        "description": "A comprehensive, type-safe implementation of the BTHome v2 protocol for Elixir.\nProvides serialization and deserialization of sensor data with full validation,\nerror handling, and support for all BTHome v2 sensor types.",
+        "links": {
+          "BTHome Specification": "https://bthome.io/",
+          "GitHub": "https://github.com/petermm/bthome"
+        }
+      },
+      {
+        "name": "bubblewrap",
+        "version": "0.4.3",
+        "description": "Monadic types collection. Option (Maybe) - val/nil. Result - {:ok, val}/{:error, err}.",
+        "links": {
+          "GitHub": "https://github.com/tim-smart/bubblewrap"
+        }
+      },
+      {
+        "name": "bumblebee_quantized",
+        "version": "0.1.0",
+        "description": "4-bit quantized LLM inference with LoRA adapters for Apple Silicon",
+        "links": {
+          "EMLX Fork": "https://github.com/notactuallytreyanastasio/emlx",
+          "GitHub": "https://github.com/notactuallytreyanastasio/bumblebee_quantized",
+          "Safetensors": "https://github.com/notactuallytreyanastasio/safetensors_ex"
+        }
+      },
+      {
+        "name": "butterbidi",
+        "version": "1.0.2",
+        "description": "Spec compliant webdriver bidi types, decoders, and encoders for gleam",
+        "links": {
+          "Repository": "https://codeberg.org/gelei/butterbee",
+          "github mirror": "https://github.com/Damnjelly/butterbee"
+        }
+      },
+      {
+        "name": "bypass",
+        "version": "2.1.0",
+        "description": "Bypass provides a quick way to create a custom plug that can be put in place instead of an\nactual HTTP server to return prebaked responses to client requests. This is helpful when you\nwant to create a mock HTTP server and test how your HTTP client handles different types of\nserver responses.",
+        "links": {
+          "Changelog": "https://github.com/PSPDFKit-labs/bypass/blob/master/CHANGELOG.md",
+          "GitHub": "https://github.com/PSPDFKit-labs/bypass",
+          "PSPDFKit": "https://pspdfkit.com"
+        }
+      },
+      {
+        "name": "cal_com",
+        "version": "0.4.1",
+        "description": "Typed Cal.com v2 API client: builds requests and parses responses, transport-free.",
+        "links": {
+          "GitHub": "https://github.com/hawkyre/cal_com"
+        }
+      },
+      {
+        "name": "calculus",
+        "version": "0.3.0",
+        "description": "New data types with real encapsulation. Create smart constructors, private and immutable fields, sum types and many other fun things. Inspired by Alonzo Church.",
+        "links": {
+          "Author's home page": "https://itkach.uk/",
+          "GitHub": "https://github.com/timCF/calculus"
+        }
+      },
+      {
+        "name": "calecto",
+        "version": "0.17.0",
+        "description": "Library for using Calendar with Ecto.\nMade for Ecto version older than 2.1.\nThis lets you save Calendar types in Ecto and work\nwith date-times in multiple timezones.",
+        "links": {
+          "GitHub": "https://github.com/lau/calecto"
+        }
+      },
+      {
+        "name": "calendar_espec",
+        "version": "0.1.1",
+        "description": "Assertions for date/time types.",
+        "links": {
+          "github": "https://github.com/bozydar/calendar_espec"
+        }
+      },
+      {
+        "name": "candil",
+        "version": "3.0.0",
+        "description": "LLM inference and model management for Elixir.",
+        "links": {
+          "GitHub": "https://github.com/Lorenzo-SF/candil"
+        }
+      },
+      {
+        "name": "capri",
+        "version": "0.3.0",
+        "description": "Type-safe atomic Gleam bindings for Khepri, the modern distributed database for the BEAM.",
+        "links": {
+          "Khepri": "https://rabbitmq.github.io/khepri",
+          "Repository": "https://codeberg.org/reesericci/capri"
+        }
+      },
+      {
+        "name": "card_shark",
+        "version": "0.1.0",
+        "description": "Library for doing playing card-type things. Shuffling a deck and finding\n    the highest value card in a trick",
+        "links": {
+          "Gitlab": "https://gitlab.com/asheehan/card_shark"
+        }
+      },
+      {
+        "name": "cast_params",
+        "version": "0.0.6",
+        "description": "CastParams creates plug for casting params to defined types.",
+        "links": {
+          "GitHub": "https://github.com/Kr00lIX/cast_params"
+        }
+      },
+      {
+        "name": "chic",
+        "version": "0.1.0",
+        "description": "Type safe bindings for Shiki.",
+        "links": {
+          "Repository": "https://github.com/lewidot/chic"
+        }
+      },
+      {
+        "name": "cistern",
+        "version": "0.1.1",
+        "description": "A Redix wrapper with a Poolboy-managed connection pool and typed read helpers.",
+        "links": {
+          "GitHub": "https://github.com/DennisKh/cistern"
+        }
+      },
+      {
+        "name": "classify",
+        "version": "1.0.0",
+        "description": "Classify Dynamics back into typed values",
+        "links": {
+          "Repository": "https://github.com/giacomocavalieri/classify"
+        }
+      },
+      {
+        "name": "coder",
+        "version": "0.1.1",
+        "description": "Elixir helper to decode/encode multiple data types.",
+        "links": {
+          "GitHub": "https://github.com/valiot/coder"
+        }
+      },
+      {
+        "name": "coerce",
+        "version": "1.0.2",
+        "description": "Coerce allows defining coercions, standardized conversions, between data types.",
+        "links": {
+          "GitHub": "https://github.com/qqwy/elixir-coerce"
+        }
+      },
+      {
+        "name": "coers",
+        "version": "0.5.0",
+        "description": "A small library for coercing to primitive Erlang types",
+        "links": {}
+      },
+      {
+        "name": "coinglecko",
+        "version": "0.1.0",
+        "description": "A type-safe CoinGecko API client for Gleam",
+        "links": {
+          "Repository": "https://github.com/GG-O-BP/coinglecko"
+        }
+      },
+      {
+        "name": "comeonin_ecto_password",
+        "version": "3.0.0",
+        "description": "Ecto custom type for storing encrypted password using Comeonin",
+        "links": {
+          "GitHub": "https://github.com/vic/comeonin_ecto_password"
+        }
+      },
+      {
+        "name": "commanded_utils",
+        "version": "0.1.0",
+        "description": "Essential utilities and helpers for Commanded CQRS/ES applications.\nProvides type-safe commands, events, enrichment pipeline, error handling, and more.",
+        "links": {
+          "Changelog": "https://github.com/zven21/commanded_utils/blob/main/CHANGELOG.md",
+          "GitHub": "https://github.com/zven21/commanded_utils"
+        }
+      },
+      {
+        "name": "commandex",
+        "version": "0.6.0",
+        "description": "Make complex actions a first-class data type.",
+        "links": {
+          "Changelog": "https://hexdocs.pm/commandex/changelog.html",
+          "GitHub": "https://github.com/codedge-llc/commandex",
+          "Sponsor": "https://github.com/sponsors/codedge-llc"
+        }
+      },
+      {
+        "name": "comparable_decimal",
+        "version": "0.2.3",
+        "description": "Comparable (Ord) protocol implementation for Decimal type",
+        "links": {
+          "Author's home page": "https://itkach.uk",
+          "GitHub": "https://github.com/coingaming/comparable_decimal/tree/v0.2.3"
+        }
+      },
+      {
+        "name": "comparator",
+        "version": "1.0.3",
+        "description": "Compare if two types have the same constructor in Gleam",
+        "links": {
+          "Repository": "https://github.com/dinkelspiel/comparator"
+        }
+      },
+      {
+        "name": "complex",
+        "version": "1.2.0",
+        "description": "Complex is a library for types and mathematical functions for complex\nnumbers.",
+        "links": {
+          "Docs": "http://hexdocs.pm/complex",
+          "GitHub": "https://github.com/elixir-nx/complex.git"
+        }
+      },
+      {
+        "name": "constantine",
+        "version": "0.1.1",
+        "description": "Type-safe constants in Elixir",
+        "links": {
+          "Author's home page": "https://timcf.github.io/",
+          "GitHub": "https://github.com/timCF/constantine/"
+        }
+      },
+      {
+        "name": "construct_types",
+        "version": "0.2.2",
+        "description": "Types for Construct",
+        "links": {
+          "GitHub": "https://github.com/ExpressApp/construct_types"
+        }
+      },
+      {
+        "name": "content_type",
+        "version": "0.1.0",
+        "description": "A parser for the HTTP Content-Type header.",
+        "links": {
+          "GitHub": "https://github.com/marcelotto/content_type"
+        }
+      },
+      {
+        "name": "contenty",
+        "version": "1.1.0",
+        "description": "A tiny Gleam library for parsing and inspecting HTTP Content-Type headers.",
+        "links": {
+          "Repository": "https://github.com/horvathandris/contenty"
+        }
+      },
+      {
+        "name": "convert",
+        "version": "1.0.2",
+        "description": "Utilities to create encoders and decoders from basic and complex types",
+        "links": {
+          "Repository": "https://github.com/Billuc/convert",
+          "Website": "https://hexdocs.pm/convert"
+        }
+      },
+      {
+        "name": "convert_http_query",
+        "version": "1.0.1",
+        "description": "Encode and decode HTTP queries from/to Gleam types",
+        "links": {
+          "Repository": "https://github.com/Billuc/convert_http_query",
+          "Website": "https://hexdocs.pm/convert_http_query"
+        }
+      },
+      {
+        "name": "convert_json",
+        "version": "2.0.0",
+        "description": "Encode and decode JSON from and to Gleam types",
+        "links": {
+          "Repository": "https://github.com/Billuc/convert_json",
+          "Website": "https://hexdocs.pm/convert_json"
+        }
+      },
+      {
+        "name": "convertx",
+        "version": "0.1.0",
+        "description": "Utils pacakge to convert complex type",
+        "links": {
+          "Docs": "https://hexdocs.pm/convertx/",
+          "GitHub": "https://github.com/nnhuyhoang/convertx"
+        }
+      },
+      {
+        "name": "cookie_to_jwt_plug",
+        "version": "0.1.1",
+        "description": "An ecto type that provides easy way of managing email addresses\nin a database",
+        "links": {
+          "GitHub": "https://github.com/Elonsoft/cookie_to_jwt_plug"
+        }
+      },
+      {
+        "name": "correio",
+        "version": "0.4.0",
+        "description": "Typed transactional email and application-owned passwordless verification for Gleam.",
+        "links": {
+          "Repository": "https://github.com/gleam-dream/correio"
+        }
+      },
+      {
+        "name": "country",
+        "version": "2.0.0",
+        "description": "🗺️ Types for standard country representations",
+        "links": {
+          "Repository": "https://github.com/gleam-common-standards/country"
+        }
+      },
+      {
+        "name": "cowl",
+        "version": "2.0.1",
+        "description": "Type-safe secret masking for Gleam. Hide passwords, API keys,\nand other sensitive values without ceremony.\n",
+        "links": {
+          "Changelog": "https://github.com/lupodevelop/cowl/blob/main/CHANGELOG.md",
+          "Repository": "https://github.com/lupodevelop/cowl"
+        }
+      },
+      {
+        "name": "cpu_info",
+        "version": "0.2.2",
+        "description": "CpuInfo: get CPU information, including a type, number of processors, number of physical cores and logical threads of a processor, and status of simultaneous multi-threads (hyper-threading).",
+        "links": {
+          "GitHub": "https://github.com/zeam-vm/cpu_info"
+        }
+      },
+      {
+        "name": "crdt",
+        "version": "0.2.0",
+        "description": "CRDT provides simple reference implementations of some conflict-free\nreplicated data types.",
+        "links": {
+          "GitHub": "https://github.com/jclem/crdt_ex"
+        }
+      },
+      {
+        "name": "credo_module_function_ordering",
+        "version": "0.2.0",
+        "description": "Credo rule for ordering of different functions types within a module",
+        "links": {
+          "Github": "https://github.com/acac99/credo-module-function-ordering"
+        }
+      },
+      {
+        "name": "croma",
+        "version": "0.13.0",
+        "description": "Elixir macro utilities to make type-based programming easier",
+        "links": {
+          "GitHub repository": "https://github.com/skirino/croma"
+        }
+      }
+    ]
+  },
+  "selected_packages": {
+    "rebar3_typer": {
+      "name": "rebar3_typer",
+      "latest_stable_version": "0.1.1",
+      "updated_at": "2024-10-30T15:54:31.552620Z",
+      "meta": {
+        "links": {
+          "github": "https://github.com/AdRoll/rebar3_typer"
+        },
+        "description": "A rebar3 plugin wrapper around TypEr",
+        "licenses": [
+          "MIT"
+        ],
+        "maintainers": []
+      }
+    },
+    "dialyxir": {
+      "name": "dialyxir",
+      "latest_stable_version": "1.4.9",
+      "updated_at": "2026-11-11T11:59:38.806743Z",
+      "meta": {
+        "links": {
+          "Changelog": "https://hexdocs.pm/dialyxir/changelog.html",
+          "GitHub": "https://github.com/jeremyjh/dialyxir"
+        },
+        "description": "Mix tasks to simplify use of Dialyzer in Elixir projects.",
+        "licenses": [
+          "Apache-2.0"
+        ],
+        "maintainers": []
+      }
+    },
+    "dialyzex": {
+      "name": "dialyzex",
+      "latest_stable_version": "1.3.0",
+      "updated_at": "2021-03-30T14:44:44.866464Z",
+      "meta": {
+        "links": {
+          "Github": "https://github.com/Comcast/dialyzex"
+        },
+        "description": "A dialyzer task for Mix with sensible defaults",
+        "licenses": [
+          "Apache 2.0"
+        ],
+        "maintainers": []
+      }
+    },
+    "typle": {
+      "name": "typle",
+      "latest_stable_version": "0.5.0",
+      "updated_at": "2026-11-20T17:23:12.571872Z",
+      "meta": {
+        "links": {
+          "Changelog": "https://github.com/Oeditus/typle/blob/main/CHANGELOG.md",
+          "GitHub": "https://github.com/Oeditus/typle"
+        },
+        "description": "Expression-level type query library for Elixir 1.20+.\nReads inferred type signatures from compiled .beam files\nand performs best-effort type inference to answer\n\"what type is this expression?\"",
+        "licenses": [
+          "MIT"
+        ],
+        "maintainers": []
+      }
+    },
+    "elixir_ls": {
+      "error": "HTTP Error 404: Not Found"
+    }
+  },
+  "repository_revisions": {
+    "AdRoll/rebar3_typer": {
+      "commit": "e5973433f07ef1a375053dc189c42be7934e7b02",
+      "url": "https://github.com/AdRoll/rebar3_typer/commit/e5973433f07ef1a375053dc189c42be7934e7b02",
+      "date": "2024-10-30T15:52:22Z"
+    },
+    "jeremyjh/dialyxir": {
+      "commit": "29543f330f5dee28380246e8419e8fe8efb36010",
+      "url": "https://github.com/jeremyjh/dialyxir/commit/29543f330f5dee28380246e8419e8fe8efb36010",
+      "date": "2026-12-15T19:00:06Z"
+    },
+    "Comcast/dialyzex": {
+      "commit": "8de48c973e55e049659353c757f0bca127ce82db",
+      "url": "https://github.com/Comcast/dialyzex/commit/8de48c973e55e049659353c757f0bca127ce82db",
+      "date": "2021-03-30T14:42:37Z"
+    },
+    "elixir-lsp/elixir-ls": {
+      "commit": "45d989acb01e0cedc8ada2b03cc2b7cd06319f36",
+      "url": "https://github.com/elixir-lsp/elixir-ls/commit/45d989acb01e0cedc8ada2b03cc2b7cd06319f36",
+      "date": "2026-12-11T17:12:18Z"
+    },
+    "Oeditus/typle": {
+      "commit": "16f17a5e29b6729a90f3fadc2fa88a8c5dd2ef86",
+      "url": "https://github.com/Oeditus/typle/commit/16f17a5e29b6729a90f3fadc2fa88a8c5dd2ef86",
+      "date": "2026-11-20T17:12:01Z"
+    }
+  }
+}

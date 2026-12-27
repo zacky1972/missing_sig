@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-28",
+  "scope": "Research probes, not an inference implementation or successful scenario execution.",
+  "environment": {
+    "otp": "29.2.1",
+    "erts": "17.1.4",
+    "dialyzer_typer": "6.1",
+    "elixir": "1.21.0-rc.0",
+    "platform": "Linux x86_64",
+    "ERL_FLAGS": "+S 4:4"
+  },
+  "missing_sig_revision": "56be0372e1db431a1acffef82067dfcbc273afd4ac7ebf53423850280e8eb94d",
+  "fixture": {
+    "path": "test/fixtures/end_of_life_date/discovery_and_selection.ex.txt",
+    "fixture_sha256": "efeee7353d515bc9d4d14ccb22265b9d15ae371067b6b19bc1101954f4a0bd4e"
+  },
+  "path_normalization": "<probe> replaces the scratch probe directory; command arguments and diagnostic file paths are normalized, types and statuses are retained.",
+  "preparation": [
+    {
+      "case": "base_plt",
+      "exit_status": 2,
+      "output": "  Creating PLT <probe>/base.plt ...\nUnknown functions:\n  compile:file/2 (c.erl:512:10)\n  compile:forms/2 (escript.erl:805:12)\n  compile:noenv_forms/2 (erl_abstract_code.erl:34:9)\n  compile:noenv_forms/2 (qlc_pt.erl:455:14)\n  compile:output_generated/1 (c.erl:571:10)\n  crypto:crypto_one_time/5 (beam_lib.erl:1409:11)\n  crypto:hash_equals/2 (inet_dns_tsig.erl:295:9)\n  crypto:hash_info/1 (inet_dns_tsig.erl:192:29)\n  crypto:mac_finalN/2 (inet_dns_tsig.erl:362:5)\n  crypto:mac_init/3 (inet_dns_tsig.erl:321:16)\n  crypto:mac_update/2 (inet_dns_tsig.erl:348:16)\n  crypto:strong_rand_bytes/1 (net_kernel.erl:2633:37)\n  crypto:strong_rand_range/1 (inet_db.erl:2130:17)\nUnknown types:\n  compile:option/0 (c.erl:152:19)\n  compile:option/0 (erl_expand_records.erl:85:26)\n  compile:option/0 (erl_lint.erl:102:47)\n  compile:option/0 (qlc.erl:749:32)\n  compile:option/0 (qlc_pt.erl:78:32)\n  crypto:mac_state/0 (inet_dns_tsig.erl:71:48)\n  yecc:option/0 (c.erl:1435:23)\n  yecc:yecc_ret/0 (c.erl:1435:57)\n done in 0m29.02s\ndone (warnings were emitted)\n"
+    },
+    {
+      "case": "elixir_plt_initial_application_discovery",
+      "exit_status": 1,
+      "output": "\ndialyzer: No such file, directory or application: \"elixir\"\n"
+    },
+    {
+      "case": "elixir_plt_with_ERL_LIBS",
+      "exit_status": 2,
+      "output": "  Adding information from <probe>/base.plt to <probe>/elixir.plt...\nUnknown functions:\n  'Elixir.IEx.Server':run_from_shell/2 (src/iex.erl:48:5)\n  'Elixir.Logger':flush/0 (lib/kernel/cli.ex:66:16)\n done in 1m0.00s\ndone (warnings were emitted)\n"
+    }
+  ],
+  "initial_probes": [
+    {
+      "case": "positive",
+      "command": [
+        "typer",
+        "--show",
+        "--plt",
+        "<probe>/base.plt",
+        "<probe>/inputs/positive_control.erl"
+      ],
+      "exit_code": 0,
+      "output": "\n%% File: \"<probe>/inputs/positive_control.erl\"\n%% -------------------------------------------------------------------------------\n-spec increment(integer()) -> integer().\n-spec tag(_) -> {'ok',_}.\n"
+    },
+    {
+      "case": "remote_enum",
+      "command": [
+        "typer",
+        "--show",
+        "--plt",
+        "<probe>/base.plt",
+        "<probe>/inputs/discovery_and_selection.erl"
+      ],
+      "exit_code": 0,
+      "output": " Unknown functions: [{'Elixir.EndOfLifeDate',fetch_and_parse,1},\n                     {'Elixir.EndOfLifeDate',list_product_ids,0},\n                     {'Elixir.Enum','member?',2}]\n\n%% File: \"<probe>/inputs/discovery_and_selection.erl\"\n%% --------------------------------------------------------------------------------------\n-spec run() -> {'ok',_}.\n"
+    },
+    {
+      "case": "remote_list",
+      "command": [
+        "typer",
+        "--show",
+        "--plt",
+        "<probe>/base.plt",
+        "<probe>/inputs/discovery_and_selection_list.erl"
+      ],
+      "exit_code": 0,
+      "output": " Unknown functions: [{'Elixir.EndOfLifeDate',fetch_and_parse,1},\n                     {'Elixir.EndOfLifeDate',list_product_ids,0}]\n\n%% File: \"<probe>/inputs/discovery_and_selection_list.erl\"\n%% -------------------------------------------------------------------------------------------\n-spec run() -> {'ok',_}.\n"
+    },
+    {
+      "case": "direct_elixir",
+      "command": [
+        "typer",
+        "--show",
+        "--plt",
+        "<probe>/base.plt",
+        "<probe>/inputs/discovery_and_selection.ex"
+      ],
+      "exit_code": 1,
+      "output": "typer: no file(s) to analyze\n"
+    }
+  ],
+  "extended_probes": [
+    {
+      "name": "bridge_generation",
+      "args": [
+        "elixir",
+        "<probe>/bridge.exs"
+      ],
+      "exit_status": 0,
+      "output": "    warning: EndOfLifeDate.list_product_ids/0 is undefined (module EndOfLifeDate is not available or is yet to be defined). Make sure the module name is correct and has been specified in full (or that an alias has been defined)\n    │\n 27 │     {:ok, product_ids} = EndOfLifeDate.list_product_ids()\n    │                                        ~\n    │\n    └─ <probe>/inputs/discovery_and_selection.ex:27:40: EndOfLifeDate.Proposals.DiscoveryAndSelection.run/0\n\n    warning: EndOfLifeDate.fetch_and_parse/1 is undefined (module EndOfLifeDate is not available or is yet to be defined). Make sure the module name is correct and has been specified in full (or that an alias has been defined)\n    │\n 30 │     {:ok, data} = EndOfLifeDate.fetch_and_parse(product_id)\n    │                                 ~\n    │\n    └─ <probe>/inputs/discovery_and_selection.ex:30:33: EndOfLifeDate.Proposals.DiscoveryAndSelection.run/0\n\n%{\n  module: EndOfLifeDate.Proposals.DiscoveryAndSelection,\n  exported_functions: [run: 0],\n  run_executed: false\n}\n"
+    },
+    {
+      "name": "bridge_with_spec_full",
+      "args": [
+        "typer",
+        "--show",
+        "--plt",
+        "<probe>/elixir.plt",
+        "<probe>/inputs/bridge_with_spec.erl"
+      ],
+      "exit_status": 0,
+      "output": " Unknown functions: [{'Elixir.EndOfLifeDate',fetch_and_parse,1},\n                     {'Elixir.EndOfLifeDate',list_product_ids,0}]\n\n%% File: \"<probe>/inputs/bridge_with_spec.erl\"\n%% -------------------------------------------------------------------------------\n-spec '__info__'('attributes' | 'compile' | 'functions' | 'macros' | 'md5' | 'exports_md5' | 'module' | 'deprecated' | 'struct') -> any().\n-spec run() -> {'ok',term()}.\n-spec module_info() -> [{'attributes' | 'compile' | 'exports' | 'md5' | 'module' | 'native',_}].\n-spec module_info('attributes' | 'compile' | 'exports' | 'functions' | 'md5' | 'module' | 'native' | 'native_addresses' | 'nifs') -> any().\n"
+    },
+    {
+      "name": "bridge_without_specs_full",
+      "args": [
+        "typer",
+        "--show",
+        "--plt",
+        "<probe>/elixir.plt",
+        "<probe>/inputs/bridge_without_specs.erl"
+      ],
+      "exit_status": 0,
+      "output": " Unknown functions: [{'Elixir.EndOfLifeDate',fetch_and_parse,1},\n                     {'Elixir.EndOfLifeDate',list_product_ids,0}]\n\n%% File: \"<probe>/inputs/bridge_without_specs.erl\"\n%% -----------------------------------------------------------------------------------\n-spec '__info__'('attributes' | 'compile' | 'deprecated' | 'exports_md5' | 'functions' | 'macros' | 'md5' | 'module' | 'struct') -> any().\n-spec run() -> {'ok',_}.\n-spec module_info() -> [{'attributes' | 'compile' | 'exports' | 'md5' | 'module' | 'native',_}].\n-spec module_info('attributes' | 'compile' | 'exports' | 'functions' | 'md5' | 'module' | 'native' | 'native_addresses' | 'nifs') -> any().\n"
+    },
+    {
+      "name": "discovery_and_selection_full",
+      "args": [
+        "typer",
+        "--show",
+        "--plt",
+        "<probe>/elixir.plt",
+        "<probe>/inputs/discovery_and_selection.erl"
+      ],
+      "exit_status": 0,
+      "output": " Unknown functions: [{'Elixir.EndOfLifeDate',fetch_and_parse,1},\n                     {'Elixir.EndOfLifeDate',list_product_ids,0}]\n\n%% File: \"<probe>/inputs/discovery_and_selection.erl\"\n%% --------------------------------------------------------------------------------------\n-spec run() -> {'ok',_}.\n"
+    },
+    {
+      "name": "direct_beam",
+      "args": [
+        "typer",
+        "--show",
+        "--plt",
+        "<probe>/elixir.plt",
+        "<probe>/beam/Elixir.EndOfLifeDate.Proposals.DiscoveryAndSelection.beam"
+      ],
+      "exit_status": 1,
+      "output": "typer: no file(s) to analyze\n"
+    },
+    {
+      "name": "api_no_spec",
+      "args": [
+        "elixir",
+        "-e",
+        ":typer_core.run(%{mode: :show, no_spec: true, plt: String.to_charlist(System.fetch_env!(\"RESEARCH_PLT\")), files: [String.to_charlist(System.fetch_env!(\"RESEARCH_INPUT\"))]}) |> IO.inspect(label: \"API return\")"
+      ],
+      "exit_status": 0,
+      "output": " Unknown functions: [{'Elixir.EndOfLifeDate',fetch_and_parse,1},\n                     {'Elixir.EndOfLifeDate',list_product_ids,0}]\n\n%% File: \"<probe>/inputs/bridge_without_specs.erl\"\n%% -----------------------------------------------------------------------------------\n-spec '__info__'('attributes' | 'compile' | 'deprecated' | 'exports_md5' | 'functions' | 'macros' | 'md5' | 'module' | 'struct') -> any().\n-spec run() -> {'ok',_}.\n-spec module_info() -> [{'attributes' | 'compile' | 'exports' | 'md5' | 'module' | 'native',_}].\n-spec module_info('attributes' | 'compile' | 'exports' | 'functions' | 'md5' | 'module' | 'native' | 'native_addresses' | 'nifs') -> any().\nAPI return: :ok\n"
+    }
+  ],
+  "plt_membership": "{{Enum, :__in__, 2}, true}\n{{Enum, :member?, 2}, true}\n{{EndOfLifeDate, :list_product_ids, 0}, false}\n{{EndOfLifeDate, :fetch_and_parse, 1}, false}\n",
+  "controls": {
+    "positive_control.erl": "ad672bed0c38fcd3adfe1e8ce2622b260c2d23cdc7b83c6d623c0e4b8345f7b4",
+    "discovery_and_selection.erl": "41045efcf5e2fb8989bd102074716e3e4eb5a01fdebff8916f3d7d1f44b33f60",
+    "discovery_and_selection_list.erl": "0aee7164ce3331a84d85eae5fc8edefb54539b20aca5d04a619613e81e906f1e"
+  },
+  "retained_script_recheck": [
+    {
+      "args": [
+        "elixir",
+        "docs/research/typer-undefined-function-inference/prepare.exs",
+        "test/fixtures/end_of_life_date/discovery_and_selection.ex.txt",
+        "<retained-script-probe>"
+      ],
+      "exit_status": 0,
+      "output": "    warning: EndOfLifeDate.list_product_ids/0 is undefined (module EndOfLifeDate is not available or is yet to be defined). Make sure the module name is correct and has been specified in full (or that an alias has been defined)\n    │\n 27 │     {:ok, product_ids} = EndOfLifeDate.list_product_ids()\n    │                                        ~\n    │\n    └─ <retained-script-probe>/discovery_and_selection.ex:27:40: EndOfLifeDate.Proposals.DiscoveryAndSelection.run/0\n\n    warning: EndOfLifeDate.fetch_and_parse/1 is undefined (module EndOfLifeDate is not available or is yet to be defined). Make sure the module name is correct and has been specified in full (or that an alias has been defined)\n    │\n 30 │     {:ok, data} = EndOfLifeDate.fetch_and_parse(product_id)\n    │                                 ~\n    │\n    └─ <retained-script-probe>/discovery_and_selection.ex:30:33: EndOfLifeDate.Proposals.DiscoveryAndSelection.run/0\n\n%{\n  module: EndOfLifeDate.Proposals.DiscoveryAndSelection,\n  exported_functions: [run: 0],\n  run_executed: false\n}\n"
+    },
+    {
+      "args": [
+        "typer",
+        "--show",
+        "--plt",
+        "<probe>/elixir.plt",
+        "<retained-script-probe>/bridge_without_specs.erl"
+      ],
+      "exit_status": 0,
+      "output": " Unknown functions: [{'Elixir.EndOfLifeDate',fetch_and_parse,1},\n                     {'Elixir.EndOfLifeDate',list_product_ids,0}]\n\n%% File: \"<retained-script-probe>/bridge_without_specs.erl\"\n%% --------------------------------------------------------------------------------------------------\n-spec '__info__'('attributes' | 'compile' | 'deprecated' | 'exports_md5' | 'functions' | 'macros' | 'md5' | 'module' | 'struct') -> any().\n-spec run() -> {'ok',_}.\n-spec module_info() -> [{'attributes' | 'compile' | 'exports' | 'md5' | 'module' | 'native',_}].\n-spec module_info('attributes' | 'compile' | 'exports' | 'functions' | 'md5' | 'module' | 'native' | 'native_addresses' | 'nifs') -> any().\n"
+    }
+  ]
+}
