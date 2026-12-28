@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-28",
+  "kind": "Retrieval of declared typespecs, not type inference or a Lean proof.",
+  "environment": {
+    "elixir": "1.21.0-rc.0",
+    "otp": "29.2.1",
+    "erts": "17.1.4",
+    "dialyzer": "6.1",
+    "platform": "Linux x86_64",
+    "ERL_FLAGS": "+S 4:4"
+  },
+  "module": "typer_core",
+  "function": [
+    "run",
+    1
+  ],
+  "command": [
+    "elixir",
+    "docs/research/typer-api-typespec-retrieval/extract.exs"
+  ],
+  "script_sha256": "6832dd95d1da16903ff0f13174cb9109f3e7b8b13d8a83e9f0819163d67ade36",
+  "exit_status": 0,
+  "output": "Function specification:\nrun(opts()) :: :ok\n\nRelated local type declarations:\ntype: mode() :: :show | :show_exported | :annotate | :annotate_in_place | :annotate_inc_files\ntype: opts() :: %{\n  :mode => mode(),\n  optional(:show_succ) => boolean(),\n  optional(:no_spec) => boolean(),\n  optional(:edoc) => boolean(),\n  optional(:plt) => :file.filename(),\n  optional(:trusted) => files(),\n  optional(:files) => files(),\n  optional(:files_r) => files(),\n  optional(:macros) => [{atom(), term()}],\n  optional(:includes) => files(),\n  optional(:io) => io()\n}\ntypep: files() :: [:file.filename()]\ntypep: io() :: %{debug: printer(_), info: printer(_), warn: printer(_), abort: printer(no_return())}\ntypep: printer(return) :: (:io.format(), [term()] -> return)\n",
+  "evidence_scope": "Reads the installed BEAM metadata. No TypEr analysis, PLT loading, input-program execution, default abort, or Lean proof was run.",
+  "source_cross_check": {
+    "otp_commit": "6c3c93a67d57d665c2fe204fcf587cb22eaf328f",
+    "otp_source": "lib/dialyzer/src/typer_core.erl",
+    "elixir_ref": "v1.21.0-rc.0",
+    "elixir_source": "lib/elixir/lib/code/typespec.ex"
+  },
+  "initial_documentation_check": {
+    "exit_status": 1,
+    "diagnostic": "ExDoc tried to auto-link two mentions of the hidden Code.Typespec module. The prose now uses plain module names; no analyzer behavior or warning policy changed."
+  },
+  "documentation_check": {
+    "command": [
+      "mix",
+      "docs",
+      "--warnings-as-errors"
+    ],
+    "exit_status": 0,
+    "output": "Generating docs...\nView html docs at \"doc/index.html\"\n",
+    "full_output_rendered": true,
+    "research_navigation": "last in creation order"
+  }
+}
