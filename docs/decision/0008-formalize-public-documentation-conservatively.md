@@ -4,6 +4,11 @@ Date: 2026-12-28.
 
 Status: Accepted direction. The Lean contract and its validation remain pending.
 
+Clarified by [decision 0009](0009-treat-declared-typespecs-as-documentation.md):
+declared typespecs are documentation and may supplement the contract. The
+typespec exclusion recorded below is superseded by that clarification; the
+conservative treatment of unspecified behavior remains in effect.
+
 ## Context
 
 [Decision 0007](0007-do-not-use-lynx-to-specify-typer-core.md) rejects Lynx as the

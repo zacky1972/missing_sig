@@ -4,7 +4,8 @@ Date: 2026-12-28.
 
 Status: Documentation review and design comparison. The developer selected
 option 1 below: public documentation only, with conservative treatment of
-API-specific and unspecified matters. Lean definitions and proofs are pending.
+API-specific and unspecified matters. Declared typespecs are included as
+documentation under decision 0009. Lean definitions and proofs are pending.
 
 ## Purpose and Boundary
 
@@ -18,10 +19,12 @@ would not, by itself, prove that the installed TypEr implementation conforms
 to it. MissingSig's guarantees must state their dependence on the external
 contract and any unresolved connection to the actual invocation.
 
-The normative basis selected here is **public documentation only**. Earlier
-typespec retrieval and implementation probes remain useful historical evidence,
-but their observations are not silently promoted into additional guarantees
-in this contract.
+The normative basis selected here is **documentation, including declared
+typespecs**. The developer clarified that typespecs belong to documentation
+and may supplement the contract. This clarification is recorded in
+[decision 0009](../decision/0009-treat-declared-typespecs-as-documentation.md).
+Implementation behavior observed in earlier probes remains separate evidence;
+it is not silently promoted into an additional guarantee.
 
 ## Public Documentation Reviewed
 
@@ -38,10 +41,14 @@ formalized clause; unversioned URLs may change later.
 | [Dialyzer guide](https://www.erlang.org/doc/apps/dialyzer/dialyzer_chapter.html) | The Persistent Lookup Table | Describes the PLT as stored analysis information used by later analyses. |
 | Same guide | Dialyzer's Model of Analysis | Describes specification use and limitations of discrepancy detection. It does not justify treating a clean result as proof that every bug is absent. |
 | [OTP 25 release notes](https://www.erlang.org/docs/25/apps/dialyzer/notes.html) | Introduction of `typer_core` | Identifies an Erlang API for running TypEr. This does not provide a complete API behavioral contract. |
+| [Retrieved declared typespecs](typer-api-typespec-retrieval.md) | `run/1` and related type declarations | Supplies declared input/output structure and type dependencies from the target version. These declarations are documentation under the clarified policy. |
 
 The first source primarily documents the command-line interface. Its statements
 must not automatically be treated as a complete specification of the option
 map, callbacks, return values, or failures of `{ :typer_core, :run, 1 }`.
+Declared typespecs can supply the API's declared map fields and normal-return
+type. Behavioral details not established by prose documentation or those
+declarations remain subject to the conservative policy.
 Likewise, the Dialyzer guide supplies relevant context, not permission to
 transfer every Dialyzer behavior to every TypEr API operation.
 
@@ -49,14 +56,20 @@ transfer every Dialyzer behavior to every TypEr API operation.
 
 | Option | Benefit | Limitation or cost |
 | --- | --- | --- |
-| 1. Formalize public documentation only | Keeps the contract traceable to published statements and avoids tying guarantees to undocumented implementation details. Selected by the developer. | API-specific behavior, exact formats, and other gaps may remain unspecified. Useful guarantees can consequently be limited or conditional. |
-| 2. Combine public documentation with retrieved typespecs | Adds structural input/output information and helps describe concrete API calls. | Typespecs do not supply full behavior; their normative role and compatibility with the documented interface require additional interpretation. Not selected as the basis of this contract. |
+| 1. Formalize documentation, including declared typespecs | Keeps the contract traceable to prose and declared interfaces while avoiding undocumented implementation details. Selected by the developer. | Typespecs add structural information, but API behavior, exact formats, and other gaps may remain unspecified. Useful guarantees can consequently be limited or conditional. |
+| 2. Use typespecs alone | Provides a compact structural contract for API inputs and normal returns. | Omits relevant prose about output, option meaning, and analysis context. Not selected as the sole basis. |
 | 3. Add targeted implementation-source checks to documentation and typespecs | Helps relate CLI options to the concrete API and expose failure paths. | Risks turning version-specific observations into contractual guarantees, and adds maintenance and justification work. Not selected. |
 
-Selecting option 1 does not erase the earlier experiments. It determines what
-may justify a guarantee in the new formal contract. In particular, successful
-retrieval of a declaration or an observed `:ok` return is not a substitute for
-published documentation of the behavior being specified.
+Under the clarification, typespecs are part of option 1 rather than a distinct
+expansion beyond documentation. A typespec may be retrieved from matching source
+declarations or BEAM metadata; retrieval location does not change its status as
+a declaration. Record its origin, target version, and dependent type definitions.
+
+For example, the declared `run(opts()) :: :ok` can constrain the normal-return
+shape. Neither that declaration nor an observed `:ok` return establishes that
+every invocation terminates successfully, or that every printed candidate is
+an independently verified contract. Inferred signatures and runtime observations
+must remain distinguishable from declared typespec documentation.
 
 ## What Conservative Treatment Means
 
@@ -67,8 +80,9 @@ and present it as the only possible outcome.
 
 | Situation | Conservative treatment |
 | --- | --- |
-| A CLI option is documented, but its API-map equivalent is not | Keep the documented CLI behavior separate from the API correspondence. Do not claim equivalence without documentary support. |
-| A return value or callback policy is only known from retrieved types or source | Retain it as earlier research evidence, outside the normative basis of this documentation-only contract. |
+| A CLI option is documented, but its API-map equivalent is not | Use declared API types where applicable, but keep option meaning and CLI/API behavioral correspondence separate unless the documentation establishes them. |
+| An API's argument fields or normal-return type are declared in typespecs | Use those declarations and their referenced type definitions to supplement the formal contract, with provenance and version recorded. |
+| A callback policy, effect, or failure behavior is known only from implementation code or a probe | Retain it as research evidence. A callback's declared function type may be used, but does not justify additional guarantees about its effects or termination. |
 | The document does not settle malformed-input, file-access, or PLT failures | Do not assume normal completion, an empty result, or a particular error value. Preserve the lack of a documented guarantee. |
 | Output syntax, completeness, or ordering is not specified for the chosen mode | Do not infer an exact grammar, complete coverage, or ordering from one sample or another mode's description. |
 | The docs describe displayed specifications without a precise soundness theorem | Do not elevate them into a proved all-input behavioral contract for each analyzed function. State the limited documented meaning and remaining questions. |
@@ -93,8 +107,9 @@ covered cases and unresolved cases for developer validation.
 
 The following is a documentation workflow, not an implemented Lean model:
 
-1. Give each selected documentary statement an identifier and a source/version
-   reference. Preserve its qualifications and interface context.
+1. Give each selected prose statement or declared typespec an identifier and a
+   source/version reference. Follow the relevant type dependencies and preserve
+   qualifications and interface context.
 2. Record an interpretation and any ambiguity. Distinguish a modeling convention
    from a vendor guarantee; a data representation chosen for Lean adds no
    behavioral facts about the implementation.
@@ -125,8 +140,9 @@ documentation provides sufficient support or a later explicit decision changes
 the evidence policy. No reduction in proof or maintenance effort is measured.
 
 [Decision 0008](../decision/0008-formalize-public-documentation-conservatively.md)
-records the selected policy. TypEr reuse and the certified MissingSig direction
+records the conservative policy, with its typespec exclusion superseded by
+decision 0009. TypEr reuse and the certified MissingSig direction
 from decision 0005 remain; the contract's assumptions and limitations are part
-of that certification boundary. AGENTS.md, earlier records, application source,
+of that certification boundary. AGENTS.md, application source,
 and the expected RED test remain unchanged. This work reviewed documentation;
 it did not rerun TypEr, Lynx, or the test suite and did not execute Lean.
