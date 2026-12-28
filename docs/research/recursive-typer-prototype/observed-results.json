@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-28",
+  "branch": "dev",
+  "base_revision": "de655fef26190051c49e398fb28dcbf71aea650942e780e1ed610833c7d640c1",
+  "environment": {
+    "elixir": "1.21.0-rc.0",
+    "otp": "29.2.1",
+    "erts": "17.1.4",
+    "typer_dialyzer": "6.1",
+    "platform": "Linux x86_64",
+    "ERL_FLAGS": "+S 4:4"
+  },
+  "scope": "Initial self-use control and shared TypEr prototype. No inference implementation or certification.",
+  "sources": {
+    "docs/research/prototypes/typer_probe.ex": "8b8e47fb39d7bea3f8bf154e6bb5ee391e198ff81be727a55797e5093aa9e3a5",
+    "test/missing_sig/infer_typer_probe_test.exs": "1a19e6317203f8b85f7fbd53defa3effc7fd286f2d24b05ff4cd1775e3acab87",
+    "test/fixtures/end_of_life_date/discovery_and_selection.ex.txt": "efeee7353d515bc9d4d14ccb22265b9d15ae371067b6b19bc1101954f4a0bd4e",
+    "lib/missing_sig.ex": "b1345bb1da43ed8be95dffbee0d264c388600ecf1398458064e3be2ec579a877"
+  },
+  "path_normalization": "<repository> replaces the dev worktree path; <PLT> replaces the existing research PLT path.",
+  "canonical_typer_probes": [
+    {
+      "case": "discovery",
+      "args": [
+        "elixir",
+        "-pa",
+        "_build/dev/lib/missing_sig/ebin",
+        "-r",
+        "docs/research/prototypes/typer_probe.ex",
+        "-e",
+        "result = MissingSig.Prototypes.TypErProbe.run(\"test/fixtures/end_of_life_date/discovery_and_selection.ex.txt\", \"<PLT>\", \"_build/typer_probe/discovery_and_selection\"); IO.inspect(result, label: \"TypEr return\")"
+      ],
+      "exit_status": 0,
+      "output": "    warning: EndOfLifeDate.list_product_ids/0 is undefined (module EndOfLifeDate is not available or is yet to be defined). Make sure the module name is correct and has been specified in full (or that an alias has been defined)\n    │\n 27 │     {:ok, product_ids} = EndOfLifeDate.list_product_ids()\n    │                                        ~\n    │\n    └─ test/fixtures/end_of_life_date/discovery_and_selection.ex.txt:27:40: EndOfLifeDate.Proposals.DiscoveryAndSelection.run/0\n\n    warning: EndOfLifeDate.fetch_and_parse/1 is undefined (module EndOfLifeDate is not available or is yet to be defined). Make sure the module name is correct and has been specified in full (or that an alias has been defined)\n    │\n 30 │     {:ok, data} = EndOfLifeDate.fetch_and_parse(product_id)\n    │                                 ~\n    │\n    └─ test/fixtures/end_of_life_date/discovery_and_selection.ex.txt:30:33: EndOfLifeDate.Proposals.DiscoveryAndSelection.run/0\n\n Unknown functions: [{'Elixir.EndOfLifeDate',fetch_and_parse,1},\n                     {'Elixir.EndOfLifeDate',list_product_ids,0}]\n\n%% File: \"<repository>/_build/typer_probe/discovery_and_selection/Elixir.EndOfLifeDate.Proposals.DiscoveryAndSelection.erl\"\n%% -----------------------------------------------------------------------------------------------------------------------------------------------------------\n-spec '__info__'('attributes' | 'compile' | 'functions' | 'macros' | 'md5' | 'exports_md5' | 'module' | 'deprecated' | 'struct') -> any().\n-spec run() -> {'ok',term()}.\n-spec module_info() -> [{'attributes' | 'compile' | 'exports' | 'md5' | 'module' | 'native',_}].\n-spec module_info('attributes' | 'compile' | 'exports' | 'functions' | 'md5' | 'module' | 'native' | 'native_addresses' | 'nifs') -> any().\nTypEr return: :ok\n"
+    },
+    {
+      "case": "recursive_test",
+      "args": [
+        "elixir",
+        "-pa",
+        "_build/dev/lib/missing_sig/ebin",
+        "-r",
+        "docs/research/prototypes/typer_probe.ex",
+        "-e",
+        "ExUnit.start(autorun: false); result = MissingSig.Prototypes.TypErProbe.run(\"test/missing_sig/infer_typer_probe_test.exs\", \"<PLT>\", \"_build/typer_probe/recursive_test\"); IO.inspect(result, label: \"TypEr return\")"
+      ],
+      "exit_status": 0,
+      "output": " Unknown functions: [{'Elixir.ExUnit.AssertionError',exception,1},\n                     {'Elixir.ExUnit.Assertions','__pins__',1},\n                     {'Elixir.ExUnit.Assertions',assert,2},\n                     {'Elixir.MissingSig',infer,2}]\n\n%% File: \"<repository>/_build/typer_probe/recursive_test/Elixir.MissingSig.InferTypErProbeTest.erl\"\n%% -----------------------------------------------------------------------------------------------------------------------------------\n-spec '__info__'('attributes' | 'compile' | 'functions' | 'macros' | 'md5' | 'exports_md5' | 'module' | 'deprecated' | 'struct') -> any().\n-spec '__ex_unit__'() -> #{'__struct__':='Elixir.ExUnit.TestModule', 'file':=<<_:728>>, 'name':='Elixir.MissingSig.InferTypErProbeTest', 'parameters':=#{}, 'setup_all?':='false', 'state':='nil', 'tags':=#{}, 'tests':=[#{'__struct__':='Elixir.ExUnit.Test', 'case':='Elixir.MissingSig.InferTypErProbeTest', 'description':=<<_:552>>, 'logs':=<<>>, 'module':='Elixir.MissingSig.InferTypErProbeTest', 'name':='test reports no undefined-function candidates for the TypEr prototype', 'parameters':=map(), 'state':='nil', 'tags':=map(), 'time':=0},...]}.\n-spec '__ex_unit__'('config') -> #{'async?':='true', 'group':='nil', 'parameterize':='nil'}.\n-spec '__ex_unit__'('setup' | 'setup_all',_) -> any().\n-spec 'test reports no undefined-function candidates for the TypEr prototype'(_) -> 'ok'.\n-spec module_info() -> [{'attributes' | 'compile' | 'exports' | 'md5' | 'module' | 'native',_}].\n-spec module_info('attributes' | 'compile' | 'exports' | 'functions' | 'md5' | 'module' | 'native' | 'native_addresses' | 'nifs') -> any().\nTypEr return: :ok\n"
+    }
+  ],
+  "recursive_missing_sig_invocation": {
+    "source": "docs/research/prototypes/typer_probe.ex",
+    "entrypoint": [
+      "MissingSig.Prototypes.TypErProbe",
+      "run",
+      3
+    ],
+    "exit_status": 0,
+    "output": "%{\n  scope: :normal_completion_requirements,\n  specs: %{\n    {EndOfLifeDate, :fetch_and_parse, 1} => \"@spec fetch_and_parse(binary()) :: {:ok, term()}\",\n    {EndOfLifeDate, :list_product_ids, 0} => \"@spec list_product_ids() :: {:ok, Enumerable.t()}\"\n  },\n  assumptions: %{\n    {EndOfLifeDate, :fetch_and_parse, 1} => %{\n      generalized_parameter_types: [\"binary()\"],\n      observed_arguments: [\"elixir\"]\n    }\n  },\n  conditions: %{\n    {EndOfLifeDate, :list_product_ids, 0} => [\"\\\"elixir\\\" in product_ids\"]\n  }\n}\n"
+  },
+  "library_callee_availability": {
+    "exit_status": 0,
+    "output": "{{File, :mkdir_p!, 1}, true}\n{{File, :write!, 2}, true}\n{{Code, :compile_file, 1}, true}\n{{Path, :expand, 1}, true}\n{{Path, :join, 2}, true}\n{{String, :to_charlist, 1}, true}\n{{:beam_lib, :chunks, 2}, true}\n{{:erl_syntax, :form_list, 1}, true}\n{{:erl_prettypr, :format, 1}, true}\n{{:unicode, :characters_to_binary, 1}, true}\n{{:typer_core, :run, 1}, true}\n"
+  },
+  "test_execution": {
+    "command": [
+      "mix",
+      "test",
+      "--seed",
+      "0"
+    ],
+    "exit_status": 2,
+    "expected_failure": true,
+    "passed": 5,
+    "failed": 1,
+    "output": "Compiling 1 file (.ex)\nGenerated missing_sig app\nRunning ExUnit with seed: 0, max_cases: 8\n\n\n\n  1) test reports no undefined-function candidates for the TypEr prototype (MissingSig.InferTypErProbeTest)\n     test/missing_sig/infer_typer_probe_test.exs:15\n     Assertion with == failed\n     code:  assert report.specs == %{}\n     left:  %{\n              {EndOfLifeDate, :fetch_and_parse, 1} => \"@spec fetch_and_parse(binary()) :: {:ok, term()}\",\n              {EndOfLifeDate, :list_product_ids, 0} => \"@spec list_product_ids() :: {:ok, Enumerable.t()}\"\n            }\n     right: %{}\n     stacktrace:\n       test/missing_sig/infer_typer_probe_test.exs:18: (test)\n\n.....\nFinished in 0.03 seconds (0.03s async, 0.00s sync)\n\nResult: 5/6 passed\nFailed: 1 test\n"
+  },
+  "diagnostic_comparisons": [
+    {
+      "name": "mix_run_code_path_pruning",
+      "exit_status": 1,
+      "output": "==> earmark_parser\nCompiling 3 files (.erl)\nCompiling 33 files (.ex)\nGenerated earmark_parser app\n==> nimble_parsec\nCompiling 4 files (.ex)\nGenerated nimble_parsec app\n==> makeup\nCompiling 15 files (.ex)\nGenerated makeup app\n==> makeup_elixir\nCompiling 6 files (.ex)\nCompiling lib/makeup/lexers/elixir_lexer.ex (it's taking more than 10s)\nGenerated makeup_elixir app\n==> makeup_erlang\nCompiling 4 files (.ex)\nCompiling lib/makeup/lexers/erlang_lexer.ex (it's taking more than 10s)\nGenerated makeup_erlang app\n==> ex_doc\nCompiling 31 files (.ex)\nGenerated ex_doc app\n==> missing_sig\nCompiling 1 file (.ex)\nGenerated missing_sig app\n    warning: :erl_syntax.form_list/1 is undefined (module :erl_syntax is not available or is yet to be defined)\n    │\n 27 │           |> :erl_syntax.form_list()\n    │                          ~\n    │\n    └─ docs/research/prototypes/typer_probe.ex:27:26: MissingSig.Prototypes.TypErProbe.run/3\n\n    warning: :erl_prettypr.format/1 is undefined (module :erl_prettypr is not available or is yet to be defined)\n    │\n 28 │           |> :erl_prettypr.format()\n    │                            ~\n    │\n    └─ docs/research/prototypes/typer_probe.ex:28:28: MissingSig.Prototypes.TypErProbe.run/3\n\n    warning: :typer_core.run/1 is undefined (module :typer_core is not available or is yet to be defined)\n    │\n 36 │     :typer_core.run(%{\n    │                 ~\n    │\n    └─ docs/research/prototypes/typer_probe.ex:36:17: MissingSig.Prototypes.TypErProbe.run/3\n\n    warning: EndOfLifeDate.list_product_ids/0 is undefined (module EndOfLifeDate is not available or is yet to be defined). Make sure the module name is correct and has been specified in full (or that an alias has been defined)\n    │\n 27 │     {:ok, product_ids} = EndOfLifeDate.list_product_ids()\n    │                                        ~\n    │\n    └─ test/fixtures/end_of_life_date/discovery_and_selection.ex.txt:27:40: EndOfLifeDate.Proposals.DiscoveryAndSelection.run/0\n\n    warning: EndOfLifeDate.fetch_and_parse/1 is undefined (module EndOfLifeDate is not available or is yet to be defined). Make sure the module name is correct and has been specified in full (or that an alias has been defined)\n    │\n 30 │     {:ok, data} = EndOfLifeDate.fetch_and_parse(product_id)\n    │                                 ~\n    │\n    └─ test/fixtures/end_of_life_date/discovery_and_selection.ex.txt:30:33: EndOfLifeDate.Proposals.DiscoveryAndSelection.run/0\n\n** (UndefinedFunctionError) function :erl_syntax.form_list/1 is undefined (module :erl_syntax is not available)\n    :erl_syntax.form_list([{:attribute, 4, :file, {~c\"test/fixtures/end_of_life_date/discovery_and_selection.ex.txt\", 4}}, {:attribute, 4, :module, EndOfLifeDate.Proposals.DiscoveryAndSelection}, {:attribute, 4, :compile, [:no_auto_import]}, {:attribute, 25, :spec, {{:run, 0}, [{:type, {25, 9}, :fun, [{:type, {25, 9}, :product, []}, {:type, 0, :tuple, [{:atom, 0, :ok}, {:type, {25, 24}, :term, []}]}]}]}}, {:attribute, 4, :export, [__info__: 1, run: 0]}, {:attribute, 4, :spec, {{:__info__, 1}, [{:type, 4, :fun, [{:type, 4, :product, [{:type, 4, :union, [{:atom, 4, :attributes}, {:atom, 4, :compile}, {:atom, 4, :functions}, {:atom, 4, :macros}, {:atom, 4, :md5}, {:atom, 4, :exports_md5}, {:atom, 4, :module}, {:atom, 4, :deprecated}, {:atom, 4, :struct}]}]}, {:type, 4, :any, []}]}]}}, {:function, 0, :__info__, 1, [{:clause, 0, [{:atom, 0, :module}], [], [{:atom, 0, EndOfLifeDate.Proposals.DiscoveryAndSelection}]}, {:clause, 0, [{:atom, 0, :functions}], [], [{:cons, 0, {:tuple, 0, [{:atom, 0, :run}, {:integer, 0, 0}]}, {nil, 0}}]}, {:clause, 0, [{:atom, 0, :macros}], [], [nil: 0]}, {:clause, 0, [{:atom, 0, :struct}], [], [{:atom, ...}]}, ...]}, ...])\n    docs/research/prototypes/typer_probe.ex:27: anonymous fn/3 in MissingSig.Prototypes.TypErProbe.run/3\n    (elixir 1.21.0-rc.0) lib/enum.ex:2643: Enum.\"-reduce/3-lists^foldl/2-0-\"/3\n    docs/research/prototypes/typer_probe.ex:21: MissingSig.Prototypes.TypErProbe.run/3\n    (stdlib 8.1.3) erl_eval.erl:1048: :erl_eval.do_apply/7\n    (stdlib 8.1.3) erl_eval.erl:792: :erl_eval.expr/6\n"
+    },
+    {
+      "name": "plain_elixir_test_without_missing_sig_beam_path",
+      "exit_status": 0,
+      "output": "    warning: MissingSig.infer/2 is undefined (module MissingSig is not available or is yet to be defined). Make sure the module name is correct and has been specified in full (or that an alias has been defined)\n    │\n 17 │     assert {:ok, report} = MissingSig.infer(source, entrypoint: @entrypoint)\n    │                                       ~\n    │\n    └─ test/missing_sig/infer_typer_probe_test.exs:17:39: MissingSig.InferTypErProbeTest.\"test reports no undefined-function candidates for the TypEr prototype\"/1\n\n Unknown functions: [{'Elixir.ExUnit.AssertionError',exception,1},\n                     {'Elixir.ExUnit.Assertions','__pins__',1},\n                     {'Elixir.ExUnit.Assertions',assert,2},\n                     {'Elixir.MissingSig',infer,2}]\n\n%% File: \"<repository>/_build/typer_probe/recursive_test/Elixir.MissingSig.InferTypErProbeTest.erl\"\n%% -----------------------------------------------------------------------------------------------------------------------------------\n-spec '__info__'('attributes' | 'compile' | 'functions' | 'macros' | 'md5' | 'exports_md5' | 'module' | 'deprecated' | 'struct') -> any().\n-spec '__ex_unit__'() -> #{'__struct__':='Elixir.ExUnit.TestModule', 'file':=<<_:728>>, 'name':='Elixir.MissingSig.InferTypErProbeTest', 'parameters':=#{}, 'setup_all?':='false', 'state':='nil', 'tags':=#{}, 'tests':=[#{'__struct__':='Elixir.ExUnit.Test', 'case':='Elixir.MissingSig.InferTypErProbeTest', 'description':=<<_:552>>, 'logs':=<<>>, 'module':='Elixir.MissingSig.InferTypErProbeTest', 'name':='test reports no undefined-function candidates for the TypEr prototype', 'parameters':=map(), 'state':='nil', 'tags':=map(), 'time':=0},...]}.\n-spec '__ex_unit__'('config') -> #{'async?':='true', 'group':='nil', 'parameterize':='nil'}.\n-spec '__ex_unit__'('setup' | 'setup_all',_) -> any().\n-spec 'test reports no undefined-function candidates for the TypEr prototype'(_) -> 'ok'.\n-spec module_info() -> [{'attributes' | 'compile' | 'exports' | 'md5' | 'module' | 'native',_}].\n-spec module_info('attributes' | 'compile' | 'exports' | 'functions' | 'md5' | 'module' | 'native' | 'native_addresses' | 'nifs') -> any().\nTypEr return: :ok\n"
+    }
+  ],
+  "source_note": "After the invocations, the prototype moduledoc wording was clarified from not invoking input functions to not explicitly calling an entrypoint or running tests. Executable code was unchanged; the recorded source hashes identify the delivered files.",
+  "documentation_check": {
+    "command": [
+      "mix",
+      "docs",
+      "--warnings-as-errors"
+    ],
+    "exit_status": 0,
+    "output": "Generating docs...\nView html docs at \"doc/index.html\"\n"
+  }
+}

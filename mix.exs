@@ -46,7 +46,8 @@ defmodule MissingSig.MixProject do
     # Register research notes here in creation order when they are added.
     research_order = [
       "docs/research/typer-undefined-function-inference.md",
-      "docs/research/existing-elixir-type-inference-tools.md"
+      "docs/research/existing-elixir-type-inference-tools.md",
+      "docs/research/recursive-typer-prototype.md"
     ]
 
     paths =
