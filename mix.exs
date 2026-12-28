@@ -49,7 +49,8 @@ defmodule MissingSig.MixProject do
       "docs/research/existing-elixir-type-inference-tools.md",
       "docs/research/recursive-typer-prototype.md",
       "docs/research/typer-variable-observation-and-call-result-lifting.md",
-      "docs/research/typer-api-typespec-retrieval.md"
+      "docs/research/typer-api-typespec-retrieval.md",
+      "docs/research/documentation-based-typer-contract.md"
     ]
 
     paths =
