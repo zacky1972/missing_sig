@@ -27,6 +27,12 @@ contract of the external TypEr component. Record the source, version, section,
 and interpretation of each formalized statement. Preserve the context and
 qualifications of the published behavior.
 
+MissingSig must not require unspecified behavior or undefined behavior from
+TypEr, and must strictly uphold this specification. This requirement is
+recorded in [decision 0010](0010-missingsig-must-not-require-unspecified-or-undefined-typer-behavior.md).
+It is an obligation on MissingSig's specification and implementation;
+conservative modeling of TypEr does not replace it.
+
 Treat API-specific behavior and gaps in the documentation conservatively.
 Do not fill them with favorable assumptions about successful execution,
 return values, errors, output structure, or analysis guarantees. Leave
