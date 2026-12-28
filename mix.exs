@@ -50,7 +50,8 @@ defmodule MissingSig.MixProject do
       "docs/research/recursive-typer-prototype.md",
       "docs/research/typer-variable-observation-and-call-result-lifting.md",
       "docs/research/typer-api-typespec-retrieval.md",
-      "docs/research/documentation-based-typer-contract.md"
+      "docs/research/documentation-based-typer-contract.md",
+      "docs/research/specbound-prior-work-and-research-position.md"
     ]
 
     paths =
