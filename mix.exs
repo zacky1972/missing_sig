@@ -44,9 +44,16 @@ defmodule MissingSig.MixProject do
 
   defp documentation_extras do
     # Register research notes here in creation order when they are added.
+    # Keep notes from the same day in development order, not filename order.
     research_order = [
       "docs/research/typer-undefined-function-inference.md",
       "docs/research/existing-elixir-type-inference-tools.md",
+      "docs/research/recursive-typer-prototype.md",
+      "docs/research/typer-variable-observation-and-call-result-lifting.md",
+      "docs/research/typer-api-typespec-retrieval.md",
+      "docs/research/documentation-based-typer-contract.md",
+      "docs/research/specbound-prior-work-and-research-position.md",
+      "docs/research/specbound-client-perspective-specification-proposal.md",
       "docs/research/rubylemma-techniques-for-inference-and-validation.md",
       "docs/research/jev-assisted-inference-judgments.md"
     ]
