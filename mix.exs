@@ -47,7 +47,8 @@ defmodule MissingSig.MixProject do
     research_order = [
       "docs/research/typer-undefined-function-inference.md",
       "docs/research/existing-elixir-type-inference-tools.md",
-      "docs/research/rubylemma-techniques-for-inference-and-validation.md"
+      "docs/research/rubylemma-techniques-for-inference-and-validation.md",
+      "docs/research/jev-assisted-inference-judgments.md"
     ]
 
     paths =
