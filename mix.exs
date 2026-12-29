@@ -55,7 +55,8 @@ defmodule MissingSig.MixProject do
       "docs/research/specbound-prior-work-and-research-position.md",
       "docs/research/specbound-client-perspective-specification-proposal.md",
       "docs/research/rubylemma-techniques-for-inference-and-validation.md",
-      "docs/research/jev-assisted-inference-judgments.md"
+      "docs/research/jev-assisted-inference-judgments.md",
+      "docs/research/specbound-api-fit-for-typer-usage-verification.md"
     ]
 
     paths =
