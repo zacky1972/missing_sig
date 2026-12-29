@@ -14,6 +14,26 @@ through specifications, documentation, implementation, and verification.
    progressively describes operations, inputs, outputs, constraints, and required
    properties as formal specifications.
 
+   **Extend tests and typespecs through the ExLemma approach.** Use existing
+   inputs, assertions, fixtures, and declared domains to propose formal
+   specifications, including Lean descriptions. Preserve expected results
+   separately from observed runs and stub behavior. Make generalizations,
+   assumptions, and unspecified cases explicit; finite examples and typespecs
+   do not determine a complete contract. Compare competing candidates through
+   boundary and distinguishing examples, and obtain developer validation before
+   implementing the reviewed specification. When formal checks are supported,
+   check the candidate's relationship to the original cases and record the
+   assumptions, source/model connection, and unchecked obligations. Investigate
+   conflicts using the problem-handling step; do not change existing expectations
+   merely to fit a candidate.
+
+   Under [decision 0012](docs/decision/0012-use-unchanged-specbound-and-formalize-missingsig-additions.md),
+   start with MissingSig's and SpecBound's existing tests and typespecs to specify
+   the additional MissingSig code while SpecBound remains unchanged. ExLemma
+   names the proposed workflow, not an installed or completed tool; record actual
+   tool use separately. [Decision 0013](docs/decision/0013-extend-tests-and-typespecs-with-exlemma.md)
+   records this direction.
+
 2. **Critically evaluate design options.** Whenever design choices arise,
    assess each option against the intended usage. Use consistent criteria and
    concrete examples to compare usability, assumptions, caller effort, failure
